@@ -23,7 +23,7 @@ Check each line, fix what fails, then check it again. A line counts as PASS only
 2. **Skill files.** `~/.claude/skills/icm-architect/SKILL.md` exists, `git log --oneline -1` shows 8bc2f56 or newer, the scripts folder has all four scripts.
 3. **Fork (clients only).** `gh repo view <your GitHub name>/icm-architect` works and `git remote -v` in the skill folder shows origin = your fork and upstream = lourubino.
 4. **Claude Code sees the skill.** In a new session, ask "which skills do you have?" and icm-architect is listed.
-5. **Scripts run.** `python ~/.claude/skills/icm-architect/scripts/links.py ~/.claude/skills/icm-architect` finishes and prints a line ending in "broken".
+5. **Scripts run.** `python ~/.claude/skills/icm-architect/scripts/links.py ~/.claude/skills/icm-architect` finishes and prints a line ending in "broken". One broken link, in assets/templates/entry.md, is expected: it is a template that points at a file a real workspace creates. Leave it.
 6. **End to end test.** Make an empty test folder, ask Claude "make this an ICM workspace for tracking customer enquiries", then run links.py on that folder. PASS when the workspace has its AGENTS.md (or CLAUDE.md) and links.py reports 0 broken. Delete the test folder after.
 7. **Existing workspaces and repos.** Find every project folder that has an AGENTS.md or CLAUDE.md (for Phantom Arcades this includes the phantom-order-manager clone). Run links.py on each and fix every broken link it lists.
 8. **Claude Code health.** Run `claude doctor` and fix what it reports. Check that `~/.claude/settings.json` parses as JSON.
